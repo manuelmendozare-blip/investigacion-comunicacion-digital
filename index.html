@@ -1,515 +1,1569 @@
-'use client'
+<!DOCTYPE html>
 
-import Image from 'next/image'
-import Link from 'next/link'
-import { ArrowRight, Download, Play, CheckCircle } from 'lucide-react'
-import { useEffect, useState } from 'react'
+<html lang="es">
 
-export default function Home() {
-  const [isVisible, setIsVisible] = useState(false)
+<head>
 
-  useEffect(() => {
-    setIsVisible(true)
-  }, [])
+  <meta charset="UTF-8" />
 
-  return (
-    <>
-      {/* SECCIÓN 1: HERO */}
-      <section className="pt-32 pb-20 md:pt-40 md:pb-32 bg-gradient-to-b from-blue-50 to-white">
-        <div className="container">
-          <div className="grid md:grid-cols-2 gap-12 items-center">
-            {/* Contenido */}
-            <div className={`transition-all duration-700 ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'}`}>
-              <div className="mb-6 inline-block">
-                <span className="px-4 py-2 bg-purple-100 text-purple-700 rounded-full text-sm font-semibold">
-                  📊 Investigación Validada 2024
-                </span>
-              </div>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-              <h1 className="mb-6">
-                Cómo la Comunicación Digital Institucional Transforma la Cultura Digital Universitaria
-              </h1>
+  <title>Cultura Digital UAGro | Comunicación digital institucional y apropiación tecnológica</title>
 
-              <p className="text-lg text-gray-600 mb-8">
-                Una investigación rigurosa que revela el impacto real de las estrategias digitales en la apropiación tecnológica de estudiantes universitarios.
-              </p>
+  <meta name="description" content="Investigación doctoral sobre estrategias de comunicación digital institucional y su influencia en la apropiación de cultura digital de estudiantes de la Facultad de Ingeniería de la Universidad Autónoma de Guerrero." />
 
-              <div className="mb-8 p-4 bg-gray-50 rounded-lg border border-gray-200">
-                <p className="text-sm text-gray-600">
-                  ✓ Basada en análisis de <strong>400+ estudiantes</strong> •
-                  ✓ Metodología mixta validada •
-                  ✓ Recomendaciones aplicables para instituciones
-                </p>
-              </div>
+  <meta name="keywords" content="cultura digital universitaria, comunicación digital institucional, apropiación tecnológica, UAGro, Facultad de Ingeniería, transformación digital educativa" />
 
-              <div className="flex flex-col sm:flex-row gap-4">
-                <Link
-                  href="/investigacion"
-                  className="inline-flex items-center justify-center px-8 py-3 bg-blue-900 text-white rounded-lg hover:bg-purple-600 transition-colors font-semibold gap-2"
-                >
-                  Explorar Hallazgos Clave
-                  <ArrowRight size={20} />
-                </Link>
+  <style>
 
-                <a
-                  href="#descargar"
-                  className="inline-flex items-center justify-center px-8 py-3 border-2 border-purple-600 text-purple-600 rounded-lg hover:bg-purple-50 transition-colors font-semibold gap-2"
-                >
-                  <Download size={20} />
-                  Descargar Resumen
-                </a>
-              </div>
-            </div>
+    :root {
 
-            {/* Visual */}
-            <div className={`transition-all duration-1000 delay-300 ${isVisible ? 'opacity-100 scale-100' : 'opacity-0 scale-95'}`}>
-              <div className="relative h-96 md:h-full bg-gradient-to-br from-blue-900 to-purple-600 rounded-2xl shadow-2xl flex items-center justify-center overflow-hidden">
-                {/* Animated Background Elements */}
-                <div className="absolute inset-0 opacity-10">
-                  <div className="absolute top-10 left-10 w-40 h-40 bg-white rounded-full blur-3xl animate-pulse"></div>
-                  <div className="absolute bottom-10 right-10 w-40 h-40 bg-white rounded-full blur-3xl animate-pulse" style={{ animationDelay: '0.7s' }}></div>
-                </div>
+      --bg: #f7f9fc;
 
-                {/* Content */}
-                <div className="relative z-10 text-center text-white">
-                  <div className="text-6xl mb-4">📊</div>
-                  <h3 className="text-2xl font-bold mb-2">Cultura Digital</h3>
-                  <p className="text-purple-100">Transformación Universitaria</p>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
+      --dark: #08111f;
 
-      {/* SECCIÓN 2: EL PROBLEMA */}
-      <section className="section-padding bg-white">
-        <div className="container">
-          <div className="text-center mb-16">
-            <h2>El Problema: Diagnóstico Real</h2>
-            <p className="text-lg text-gray-600 max-w-2xl mx-auto">
-              Muchas universidades han invertido millones en infraestructura digital. Pero los resultados no siempre acompañan la inversión.
-            </p>
-          </div>
+      --dark-2: #111827;
 
-          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
-            {[
-              {
-                icon: '📉',
-                title: 'Baja Participación Digital',
-                desc: 'Las plataformas están disponibles pero subutilizadas',
-              },
-              {
-                icon: '🔌',
-                title: 'Adopción Limitada',
-                desc: 'Herramientas modernas sin enganche real',
-              },
-              {
-                icon: '🗣️',
-                title: 'Comunicación Inefectiva',
-                desc: 'Falta de estrategia de conexión digital',
-              },
-              {
-                icon: '💡',
-                title: 'Potencial Desaprovechado',
-                desc: 'Estudiantes no desarrollan cultura digital',
-              },
-            ].map((item, index) => (
-              <div
-                key={index}
-                className="p-6 border border-gray-200 rounded-xl hover:shadow-lg transition-shadow"
-              >
-                <div className="text-4xl mb-4">{item.icon}</div>
-                <h3 className="text-lg font-semibold mb-2">{item.title}</h3>
-                <p className="text-sm text-gray-600">{item.desc}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
+      --text: #334155;
 
-      {/* SECCIÓN 3: LA SOLUCIÓN */}
-      <section className="section-padding bg-gray-50">
-        <div className="container">
-          <div className="max-w-3xl mx-auto text-center mb-16">
-            <h2>Nuestra Investigación Responde</h2>
-            <p className="text-lg text-gray-600">
-              Durante 18 meses, analizamos cómo las estrategias de comunicación digital institucional influyen realmente en la apropiación de cultura digital de estudiantes universitarios.
-            </p>
-          </div>
+      --muted: #64748b;
 
-          <div className="grid md:grid-cols-3 gap-8">
-            {[
-              {
-                icon: '🔬',
-                title: 'Rigor Científico',
-                items: [
-                  'Metodología mixta validada',
-                  'Análisis cuantitativo y cualitativo',
-                  'Hipótesis contrastables',
-                ],
-              },
-              {
-                icon: '🎯',
-                title: 'Relevancia Práctica',
-                items: [
-                  'Resultados aplicables inmediatamente',
-                  'Recomendaciones accionables',
-                  'Impacto demostrable',
-                ],
-              },
-              {
-                icon: '🌐',
-                title: 'Contexto Real',
-                items: [
-                  'Basada en universidad pública mexicana',
-                  'Generalizable a contextos similares',
-                  'Comprensión de realidades regionales',
-                ],
-              },
-            ].map((item, index) => (
-              <div
-                key={index}
-                className="p-8 bg-white rounded-xl border border-gray-200 hover:border-purple-600 transition-all"
-              >
-                <div className="text-4xl mb-4">{item.icon}</div>
-                <h3 className="text-lg font-semibold mb-4">{item.title}</h3>
-                <ul className="space-y-2">
-                  {item.items.map((i, idx) => (
-                    <li key={idx} className="flex gap-2 text-sm text-gray-600">
-                      <CheckCircle size={16} className="text-green-500 flex-shrink-0 mt-0.5" />
-                      {i}
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
+      --primary: #0f4c81;
 
-      {/* SECCIÓN 4: HALLAZGOS CLAVE */}
-      <section className="section-padding bg-white">
-        <div className="container">
-          <div className="text-center mb-16">
-            <h2>Hallazgos Que Impactan</h2>
-          </div>
+      --accent: #00c2c7;
 
-          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
-            {[
-              { number: '400+', label: 'Estudiantes Analizados' },
-              { number: '85%', label: 'Participación en Estudio' },
-              { number: '18', label: 'Meses de Investigación' },
-              { number: '73%', label: 'Mejora en Apropiación' },
-            ].map((stat, index) => (
-              <div
-                key={index}
-                className="text-center p-8 bg-gradient-to-b from-blue-50 to-white border border-gray-200 rounded-xl"
-              >
-                <div className="text-4xl md:text-5xl font-bold text-blue-900 mb-2">
-                  {stat.number}
-                </div>
-                <p className="text-gray-600 font-medium">{stat.label}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
+      --soft: #e8f7f8;
 
-      {/* SECCIÓN 5: METODOLOGÍA */}
-      <section className="section-padding bg-gray-50">
-        <div className="container">
-          <div className="text-center mb-16">
-            <h2>Enfoque Metodológico Validado</h2>
-            <p className="text-lg text-gray-600 max-w-2xl mx-auto">
-              Investigación Mixta: Precisión Cuantitativa + Profundidad Cualitativa
-            </p>
-          </div>
+      --white: #ffffff;
 
-          <div className="grid md:grid-cols-4 gap-6">
-            {[
-              {
-                title: 'Descubrimiento',
-                items: [
-                  'Análisis de estado actual',
-                  'Identificación de variables',
-                ],
-              },
-              {
-                title: 'Recolección de Datos',
-                items: [
-                  '400+ encuestas',
-                  '25 entrevistas en profundidad',
-                ],
-              },
-              {
-                title: 'Análisis',
-                items: [
-                  'Escalas tipo Likert',
-                  'Análisis temático cualitativo',
-                ],
-              },
-              {
-                title: 'Resultados',
-                items: [
-                  'Hallazgos validados',
-                  'Recomendaciones accionables',
-                ],
-              },
-            ].map((stage, index) => (
-              <div key={index} className="text-center">
-                <div className="w-12 h-12 rounded-full bg-purple-600 text-white flex items-center justify-center font-bold text-lg mx-auto mb-4">
-                  {index + 1}
-                </div>
-                <h3 className="font-semibold mb-3">{stage.title}</h3>
-                <ul className="space-y-1 text-sm text-gray-600">
-                  {stage.items.map((item, idx) => (
-                    <li key={idx}>• {item}</li>
-                  ))}
-                </ul>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
+      --border: #e2e8f0;
 
-      {/* SECCIÓN 6: DESCARGA RESUMEN */}
-      <section id="descargar" className="section-padding bg-gradient-to-r from-blue-900 to-purple-600">
-        <div className="container">
-          <div className="grid md:grid-cols-2 gap-12 items-center">
-            <div className="text-white">
-              <h2 className="text-white mb-4">¿Quieres Ver los Hallazgos en Detalle?</h2>
-              <p className="text-purple-100 text-lg mb-6">
-                Obtén acceso a los principales hallazgos, gráficas de datos y recomendaciones en un documento profesional que puedes revisar en 15 minutos.
-              </p>
+      --shadow: 0 20px 60px rgba(15, 23, 42, 0.10);
 
-              <form className="space-y-4">
-                <input
-                  type="text"
-                  placeholder="Tu Nombre"
-                  className="w-full px-4 py-3 rounded-lg bg-white/10 border border-white/20 text-white placeholder:text-white/50"
-                  required
-                />
-                <input
-                  type="email"
-                  placeholder="Tu Email"
-                  className="w-full px-4 py-3 rounded-lg bg-white/10 border border-white/20 text-white placeholder:text-white/50"
-                  required
-                />
-                <input
-                  type="text"
-                  placeholder="Tu Institución"
-                  className="w-full px-4 py-3 rounded-lg bg-white/10 border border-white/20 text-white placeholder:text-white/50"
-                />
-                <button className="w-full px-6 py-3 bg-white text-blue-900 rounded-lg font-semibold hover:bg-gray-100 transition-colors">
-                  Recibir Resumen por Email
-                </button>
-              </form>
-            </div>
+      --radius: 26px;
 
-            <div className="relative h-96 bg-white/10 rounded-xl border border-white/20 flex items-center justify-center">
-              <div className="text-center text-white">
-                <Download size={48} className="mx-auto mb-4" />
-                <p className="text-lg font-semibold">Documento PDF</p>
-                <p className="text-purple-100">15 páginas | Hallazgos Completos</p>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
+    }
 
-      {/* SECCIÓN 7: TESTIMONIOS */}
-      <section className="section-padding bg-white">
-        <div className="container">
-          <div className="text-center mb-16">
-            <h2>Qué Dicen Académicos e Instituciones</h2>
-          </div>
+    * {
 
-          <div className="grid md:grid-cols-3 gap-8">
-            {[
-              {
-                quote:
-                  'Esta investigación llena un vacío real en la literatura sobre transformación digital educativa en contextos latinoamericanos. Sus hallazgos son directamente aplicables.',
-                author: 'Dr. Juan Pérez',
-                role: 'Especialista en Comunicación Educativa',
-                org: 'Universidad Nacional',
-              },
-              {
-                quote:
-                  'El enfoque mixto y la validación metodológica hacen de este un trabajo académicamente sólido que contribuye genuinamente al conocimiento del campo.',
-                author: 'Dra. María González',
-                role: 'Investigadora Senior',
-                org: 'Instituto Tecnológico',
-              },
-              {
-                quote:
-                  'Los resultados nos permitieron rediseñar completamente nuestra estrategia de comunicación digital. El impacto en estudiantes fue inmediato.',
-                author: 'Lic. Carlos Rodríguez',
-                role: 'Director de Transformación Digital',
-                org: 'Universidad Autónoma de Guerrero',
-              },
-            ].map((testimonial, index) => (
-              <div
-                key={index}
-                className="p-8 bg-gray-50 border border-gray-200 rounded-xl hover:shadow-lg transition-shadow"
-              >
-                <div className="flex gap-1 mb-4">
-                  {[...Array(5)].map((_, i) => (
-                    <span key={i} className="text-yellow-400">
-                      ⭐
-                    </span>
-                  ))}
-                </div>
-                <p className="text-gray-700 mb-6 italic">"{testimonial.quote}"</p>
-                <div className="border-t border-gray-200 pt-4">
-                  <p className="font-semibold text-gray-900">{testimonial.author}</p>
-                  <p className="text-sm text-gray-600">{testimonial.role}</p>
-                  <p className="text-sm text-purple-600">{testimonial.org}</p>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
+      margin: 0;
 
-      {/* SECCIÓN 8: CTA FINAL */}
-      <section className="section-padding bg-blue-900 text-white">
-        <div className="container text-center">
-          <h2 className="text-white mb-6">Conoce Más Sobre la Investigación</h2>
-          <p className="text-purple-100 text-lg mb-8 max-w-2xl mx-auto">
-            Elige tu camino para aprender más sobre cómo las estrategias de comunicación digital transforman las universidades.
+      padding: 0;
+
+      box-sizing: border-box;
+
+    }
+
+    html {
+
+      scroll-behavior: smooth;
+
+    }
+
+    body {
+
+      font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+
+      background: var(--bg);
+
+      color: var(--text);
+
+      line-height: 1.6;
+
+    }
+
+    a {
+
+      text-decoration: none;
+
+      color: inherit;
+
+    }
+
+    img {
+
+      max-width: 100%;
+
+      display: block;
+
+    }
+
+    .container {
+
+      width: min(1180px, 92%);
+
+      margin: auto;
+
+    }
+
+    header {
+
+      position: fixed;
+
+      top: 0;
+
+      width: 100%;
+
+      z-index: 1000;
+
+      background: rgba(255, 255, 255, 0.82);
+
+      backdrop-filter: blur(18px);
+
+      border-bottom: 1px solid rgba(226, 232, 240, 0.8);
+
+    }
+
+    nav {
+
+      height: 76px;
+
+      display: flex;
+
+      justify-content: space-between;
+
+      align-items: center;
+
+    }
+
+    .logo {
+
+      font-weight: 900;
+
+      letter-spacing: -0.04em;
+
+      color: var(--dark);
+
+      font-size: 1.2rem;
+
+    }
+
+    .logo span {
+
+      color: var(--accent);
+
+    }
+
+    .nav-links {
+
+      display: flex;
+
+      gap: 28px;
+
+      font-size: 0.94rem;
+
+      color: var(--muted);
+
+      font-weight: 600;
+
+    }
+
+    .nav-links a:hover {
+
+      color: var(--primary);
+
+    }
+
+    .btn {
+
+      display: inline-flex;
+
+      align-items: center;
+
+      justify-content: center;
+
+      padding: 14px 22px;
+
+      border-radius: 999px;
+
+      font-weight: 800;
+
+      border: none;
+
+      cursor: pointer;
+
+      transition: 0.25s ease;
+
+      font-size: 0.95rem;
+
+    }
+
+    .btn-primary {
+
+      background: var(--dark);
+
+      color: white;
+
+      box-shadow: 0 12px 30px rgba(8, 17, 31, 0.22);
+
+    }
+
+    .btn-primary:hover {
+
+      transform: translateY(-2px);
+
+      background: #000;
+
+    }
+
+    .btn-secondary {
+
+      background: white;
+
+      color: var(--dark);
+
+      border: 1px solid var(--border);
+
+    }
+
+    .btn-secondary:hover {
+
+      border-color: var(--accent);
+
+      transform: translateY(-2px);
+
+    }
+
+    .hero {
+
+      padding: 150px 0 90px;
+
+      background:
+
+        radial-gradient(circle at 80% 10%, rgba(0, 194, 199, 0.22), transparent 32%),
+
+        radial-gradient(circle at 15% 20%, rgba(15, 76, 129, 0.16), transparent 34%),
+
+        linear-gradient(180deg, #ffffff, #f7f9fc);
+
+    }
+
+    .hero-grid {
+
+      display: grid;
+
+      grid-template-columns: 1.1fr 0.9fr;
+
+      gap: 60px;
+
+      align-items: center;
+
+    }
+
+    .eyebrow {
+
+      display: inline-flex;
+
+      padding: 8px 14px;
+
+      border-radius: 999px;
+
+      background: var(--soft);
+
+      color: var(--primary);
+
+      font-size: 0.82rem;
+
+      font-weight: 900;
+
+      margin-bottom: 22px;
+
+    }
+
+    h1 {
+
+      font-size: clamp(2.8rem, 6vw, 5.8rem);
+
+      line-height: 0.95;
+
+      letter-spacing: -0.075em;
+
+      color: var(--dark);
+
+      margin-bottom: 26px;
+
+    }
+
+    .hero p {
+
+      font-size: 1.2rem;
+
+      color: var(--muted);
+
+      max-width: 680px;
+
+      margin-bottom: 34px;
+
+    }
+
+    .hero-actions {
+
+      display: flex;
+
+      gap: 16px;
+
+      flex-wrap: wrap;
+
+    }
+
+    .hero-card {
+
+      background: rgba(255,255,255,0.85);
+
+      border: 1px solid var(--border);
+
+      border-radius: 34px;
+
+      padding: 22px;
+
+      box-shadow: var(--shadow);
+
+    }
+
+    .visual-panel {
+
+      height: 520px;
+
+      border-radius: 30px;
+
+      overflow: hidden;
+
+      position: relative;
+
+      background:
+
+        linear-gradient(rgba(8,17,31,0.15), rgba(8,17,31,0.55)),
+
+        url("https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=1200&q=80");
+
+      background-size: cover;
+
+      background-position: center;
+
+    }
+
+    .floating-box {
+
+      position: absolute;
+
+      bottom: 24px;
+
+      left: 24px;
+
+      right: 24px;
+
+      background: rgba(255,255,255,0.92);
+
+      backdrop-filter: blur(14px);
+
+      border-radius: 24px;
+
+      padding: 22px;
+
+      color: var(--dark);
+
+    }
+
+    .floating-box strong {
+
+      font-size: 1.4rem;
+
+    }
+
+    .section {
+
+      padding: 95px 0;
+
+    }
+
+    .section-title {
+
+      max-width: 780px;
+
+      margin-bottom: 48px;
+
+    }
+
+    .section-title h2 {
+
+      color: var(--dark);
+
+      font-size: clamp(2.1rem, 4vw, 3.7rem);
+
+      line-height: 1;
+
+      letter-spacing: -0.055em;
+
+      margin-bottom: 18px;
+
+    }
+
+    .section-title p {
+
+      font-size: 1.08rem;
+
+      color: var(--muted);
+
+    }
+
+    .grid-3 {
+
+      display: grid;
+
+      grid-template-columns: repeat(3, 1fr);
+
+      gap: 24px;
+
+    }
+
+    .grid-2 {
+
+      display: grid;
+
+      grid-template-columns: repeat(2, 1fr);
+
+      gap: 28px;
+
+    }
+
+    .card {
+
+      background: white;
+
+      border: 1px solid var(--border);
+
+      border-radius: var(--radius);
+
+      padding: 30px;
+
+      box-shadow: 0 8px 30px rgba(15, 23, 42, 0.04);
+
+    }
+
+    .card:hover {
+
+      transform: translateY(-4px);
+
+      transition: 0.25s ease;
+
+      box-shadow: var(--shadow);
+
+    }
+
+    .icon {
+
+      width: 48px;
+
+      height: 48px;
+
+      background: var(--soft);
+
+      color: var(--primary);
+
+      border-radius: 16px;
+
+      display: grid;
+
+      place-items: center;
+
+      font-size: 1.4rem;
+
+      margin-bottom: 18px;
+
+    }
+
+    .card h3 {
+
+      color: var(--dark);
+
+      font-size: 1.25rem;
+
+      margin-bottom: 12px;
+
+      letter-spacing: -0.03em;
+
+    }
+
+    .dark-section {
+
+      background: var(--dark);
+
+      color: white;
+
+    }
+
+    .dark-section h2,
+
+    .dark-section h3 {
+
+      color: white;
+
+    }
+
+    .dark-section p {
+
+      color: #cbd5e1;
+
+    }
+
+    .stat-grid {
+
+      display: grid;
+
+      grid-template-columns: repeat(4, 1fr);
+
+      gap: 22px;
+
+    }
+
+    .stat {
+
+      background: rgba(255,255,255,0.08);
+
+      border: 1px solid rgba(255,255,255,0.12);
+
+      border-radius: 24px;
+
+      padding: 28px;
+
+    }
+
+    .stat strong {
+
+      display: block;
+
+      font-size: 2.4rem;
+
+      color: var(--accent);
+
+      letter-spacing: -0.06em;
+
+    }
+
+    .timeline {
+
+      display: grid;
+
+      gap: 20px;
+
+    }
+
+    .timeline-item {
+
+      display: grid;
+
+      grid-template-columns: 130px 1fr;
+
+      gap: 24px;
+
+      padding: 26px;
+
+      border-radius: 24px;
+
+      background: white;
+
+      border: 1px solid var(--border);
+
+    }
+
+    .timeline-item span {
+
+      color: var(--primary);
+
+      font-weight: 900;
+
+    }
+
+    .quote {
+
+      font-size: 1.5rem;
+
+      color: var(--dark);
+
+      letter-spacing: -0.035em;
+
+    }
+
+    .blog-card {
+
+      overflow: hidden;
+
+      padding: 0;
+
+    }
+
+    .blog-img {
+
+      height: 210px;
+
+      background-size: cover;
+
+      background-position: center;
+
+    }
+
+    .blog-content {
+
+      padding: 26px;
+
+    }
+
+    details {
+
+      background: white;
+
+      border: 1px solid var(--border);
+
+      border-radius: 20px;
+
+      padding: 22px;
+
+      margin-bottom: 14px;
+
+    }
+
+    summary {
+
+      cursor: pointer;
+
+      font-weight: 900;
+
+      color: var(--dark);
+
+    }
+
+    details p {
+
+      margin-top: 14px;
+
+      color: var(--muted);
+
+    }
+
+    .cta-panel {
+
+      background:
+
+        radial-gradient(circle at right, rgba(0,194,199,0.25), transparent 30%),
+
+        linear-gradient(135deg, #08111f, #0f4c81);
+
+      border-radius: 36px;
+
+      padding: 60px;
+
+      color: white;
+
+      display: grid;
+
+      grid-template-columns: 1fr auto;
+
+      align-items: center;
+
+      gap: 28px;
+
+    }
+
+    .cta-panel h2 {
+
+      font-size: clamp(2rem, 4vw, 3.5rem);
+
+      line-height: 1;
+
+      letter-spacing: -0.055em;
+
+      margin-bottom: 16px;
+
+    }
+
+    form {
+
+      display: grid;
+
+      gap: 16px;
+
+    }
+
+    input, textarea, select {
+
+      width: 100%;
+
+      padding: 16px 18px;
+
+      border-radius: 16px;
+
+      border: 1px solid var(--border);
+
+      font: inherit;
+
+      background: white;
+
+    }
+
+    textarea {
+
+      min-height: 130px;
+
+      resize: vertical;
+
+    }
+
+    footer {
+
+      padding: 50px 0;
+
+      border-top: 1px solid var(--border);
+
+      color: var(--muted);
+
+      background: white;
+
+    }
+
+    .footer-grid {
+
+      display: flex;
+
+      justify-content: space-between;
+
+      gap: 30px;
+
+      flex-wrap: wrap;
+
+    }
+
+    @media (max-width: 900px) {
+
+      .hero-grid,
+
+      .grid-2,
+
+      .grid-3,
+
+      .stat-grid,
+
+      .cta-panel {
+
+        grid-template-columns: 1fr;
+
+      }
+
+      .nav-links {
+
+        display: none;
+
+      }
+
+      .visual-panel {
+
+        height: 420px;
+
+      }
+
+      .timeline-item {
+
+        grid-template-columns: 1fr;
+
+      }
+
+      .cta-panel {
+
+        padding: 34px;
+
+      }
+
+    }
+
+    @media (max-width: 520px) {
+
+      nav {
+
+        height: 68px;
+
+      }
+
+      .hero {
+
+        padding-top: 120px;
+
+      }
+
+      .hero-actions {
+
+        flex-direction: column;
+
+      }
+
+      .btn {
+
+        width: 100%;
+
+      }
+
+      .section {
+
+        padding: 70px 0;
+
+      }
+
+    }
+
+  </style>
+
+</head>
+
+<body>
+
+<header>
+
+  <div class="container">
+
+    <nav aria-label="Menú principal">
+
+      <a href="#inicio" class="logo">Cultura Digital <span>UAGro</span></a>
+
+      <div class="nav-links">
+
+        <a href="#investigacion">Investigación</a>
+
+        <a href="#problema">Problema</a>
+
+        <a href="#marco">Marco teórico</a>
+
+        <a href="#metodo">Método</a>
+
+        <a href="#blog">Blog</a>
+
+        <a href="#contacto">Contacto</a>
+
+      </div>
+
+      <a href="#participa" class="btn btn-primary">Participar</a>
+
+    </nav>
+
+  </div>
+
+</header>
+
+<main>
+
+<section class="hero" id="inicio">
+
+  <div class="container hero-grid">
+
+    <div>
+
+      <div class="eyebrow">Investigación doctoral · Innovación y cultura digital</div>
+
+      <h1>Comunicación digital institucional y cultura digital universitaria</h1>
+
+      <p>
+
+        Una investigación sobre cómo las estrategias de comunicación digital institucional influyen en la apropiación de cultura digital de estudiantes de la Facultad de Ingeniería de la Universidad Autónoma de Guerrero.
+
+      </p>
+
+      <div class="hero-actions">
+
+        <a href="#participa" class="btn btn-primary">Participar en el estudio</a>
+
+        <a href="#investigacion" class="btn btn-secondary">Conocer la investigación</a>
+
+      </div>
+
+    </div>
+
+    <div class="hero-card">
+
+      <div class="visual-panel" role="img" aria-label="Estudiantes universitarios usando tecnología digital">
+
+        <div class="floating-box">
+
+          <strong>Transformación digital con sentido humano</strong>
+
+          <p>
+
+            No basta con usar plataformas: es necesario comprender cómo se apropian, comunican y viven dentro de la universidad.
+
           </p>
 
-          <div className="grid md:grid-cols-3 gap-6">
-            {[
-              {
-                title: 'Revisar Metodología',
-                desc: 'Aprende cómo fue diseñada la investigación paso a paso',
-                href: '/investigacion/metodologia',
-              },
-              {
-                title: 'Explorar Hallazgos',
-                desc: 'Visualiza datos, estadísticas y resultados principales',
-                href: '/investigacion/hallazgos',
-              },
-              {
-                title: 'Contactar Equipo',
-                desc: 'Dirígete directamente si eres institución o investigador',
-                href: '/contacto',
-              },
-            ].map((cta, index) => (
-              <Link
-                key={index}
-                href={cta.href}
-                className="p-8 bg-white/10 border border-white/20 rounded-xl hover:bg-white/20 transition-colors text-white text-left group"
-              >
-                <h3 className="font-semibold mb-2 group-hover:text-purple-200">{cta.title}</h3>
-                <p className="text-sm text-purple-100 mb-4">{cta.desc}</p>
-                <span className="text-sm font-semibold flex items-center gap-2 group-hover:gap-3 transition-all">
-                  Ir →
-                </span>
-              </Link>
-            ))}
-          </div>
         </div>
-      </section>
 
-      {/* SECCIÓN 9: BLOG DESTACADO */}
-      <section className="section-padding bg-white">
-        <div className="container">
-          <div className="flex items-center justify-between mb-12">
-            <h2>Últimas Reflexiones del Equipo</h2>
-            <Link
-              href="/blog"
-              className="text-purple-600 hover:text-blue-900 font-semibold flex items-center gap-2"
-            >
-              Ver todos →
-            </Link>
-          </div>
+      </div>
 
-          <div className="grid md:grid-cols-3 gap-8">
-            {[
-              {
-                title: '¿Por qué la Comunicación Digital Universitaria Sigue Fallando?',
-                excerpt: 'Analizamos 5 errores comunes que cometen las instituciones...',
-                date: '15 de Noviembre, 2024',
-                readTime: '5 min lectura',
-                category: 'Análisis',
-              },
-              {
-                title: 'Cómo Medir la Cultura Digital en tu Universidad',
-                excerpt: 'Guía práctica con métricas e indicadores clave...',
-                date: '12 de Noviembre, 2024',
-                readTime: '8 min lectura',
-                category: 'How-to',
-              },
-              {
-                title: 'Tendencias en Redes Sociales para Universidades 2025',
-                excerpt: 'Lo que funciona en TikTok, Instagram y LinkedIn...',
-                date: '10 de Noviembre, 2024',
-                readTime: '6 min lectura',
-                category: 'Tendencias',
-              },
-            ].map((article, index) => (
-              <article key={index} className="group">
-                <div className="h-48 bg-gradient-to-br from-purple-100 to-blue-100 rounded-xl mb-4 group-hover:shadow-lg transition-shadow"></div>
-                <span className="text-xs font-semibold text-purple-600 bg-purple-50 px-3 py-1 rounded-full inline-block mb-3">
-                  {article.category}
-                </span>
-                <h3 className="text-lg font-semibold mb-2 text-gray-900 group-hover:text-purple-600 transition-colors">
-                  {article.title}
-                </h3>
-                <p className="text-sm text-gray-600 mb-4">{article.excerpt}</p>
-                <div className="flex items-center justify-between text-xs text-gray-500">
-                  <span>{article.date}</span>
-                  <span>{article.readTime}</span>
-                </div>
-              </article>
-            ))}
-          </div>
+    </div>
+
+  </div>
+
+</section>
+
+<section class="section" id="investigacion">
+
+  <div class="container">
+
+    <div class="section-title">
+
+      <h2>Una investigación situada en los retos reales de la universidad pública</h2>
+
+      <p>
+
+        El estudio analiza la relación entre comunicación institucional, participación estudiantil, uso de plataformas digitales y apropiación de cultura digital en un contexto universitario específico.
+
+      </p>
+
+    </div>
+
+    <div class="grid-3">
+
+      <article class="card">
+
+        <div class="icon">01</div>
+
+        <h3>Objetivo general</h3>
+
+        <p>
+
+          Analizar la influencia de las estrategias de comunicación digital institucional en la apropiación de cultura digital de estudiantes de la Facultad de Ingeniería de la UAGro.
+
+        </p>
+
+      </article>
+
+      <article class="card">
+
+        <div class="icon">02</div>
+
+        <h3>Pregunta de investigación</h3>
+
+        <p>
+
+          ¿Cómo influyen las estrategias de comunicación digital institucional en la apropiación de cultura digital de estudiantes universitarios?
+
+        </p>
+
+      </article>
+
+      <article class="card">
+
+        <div class="icon">03</div>
+
+        <h3>Hipótesis</h3>
+
+        <p>
+
+          Una mayor interacción mediante estrategias de comunicación digital institucional favorece mayores niveles de participación, apropiación tecnológica y cultura digital.
+
+        </p>
+
+      </article>
+
+    </div>
+
+  </div>
+
+</section>
+
+<section class="section dark-section" id="problema">
+
+  <div class="container">
+
+    <div class="section-title">
+
+      <h2>La tecnología existe, pero la apropiación digital no siempre ocurre</h2>
+
+      <p>
+
+        Las instituciones han incorporado herramientas digitales, pero esto no garantiza participación académica, interacción significativa ni cultura digital consolidada.
+
+      </p>
+
+    </div>
+
+    <div class="grid-2">
+
+      <div class="card" style="background:rgba(255,255,255,0.08); border-color:rgba(255,255,255,0.12);">
+
+        <h3>Problemáticas observadas</h3>
+
+        <p>
+
+          Baja participación digital académica, uso limitado de plataformas institucionales, escasa interacción universitaria y limitada apropiación tecnológica en procesos formativos.
+
+        </p>
+
+      </div>
+
+      <div class="card" style="background:rgba(255,255,255,0.08); border-color:rgba(255,255,255,0.12);">
+
+        <h3>Posible causa central</h3>
+
+        <p>
+
+          La ausencia o insuficiencia de estrategias de comunicación digital institucional orientadas no solo a informar, sino a generar participación, integración y apropiación significativa.
+
+        </p>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+
+<section class="section">
+
+  <div class="container">
+
+    <div class="section-title">
+
+      <h2>Dimensiones clave del estudio</h2>
+
+      <p>
+
+        La investigación se organiza alrededor de cuatro ejes que permiten estudiar la apropiación digital desde una mirada comunicacional, educativa y cultural.
+
+      </p>
+
+    </div>
+
+    <div class="grid-3">
+
+      <article class="card">
+
+        <div class="icon">◎</div>
+
+        <h3>Comunicación institucional</h3>
+
+        <p>Canales, mensajes, frecuencia, claridad, interacción y capacidad de convocatoria digital.</p>
+
+      </article>
+
+      <article class="card">
+
+        <div class="icon">◈</div>
+
+        <h3>Apropiación tecnológica</h3>
+
+        <p>Uso significativo, integración académica y percepción de utilidad de plataformas digitales.</p>
+
+      </article>
+
+      <article class="card">
+
+        <div class="icon">✦</div>
+
+        <h3>Cultura digital</h3>
+
+        <p>Prácticas, valores, participación, colaboración y construcción colectiva de conocimiento.</p>
+
+      </article>
+
+    </div>
+
+  </div>
+
+</section>
+
+<section class="section" id="marco">
+
+  <div class="container">
+
+    <div class="section-title">
+
+      <h2>Marco teórico</h2>
+
+      <p>
+
+        El proyecto dialoga con autores fundamentales para comprender la sociedad red, la inteligencia colectiva, la cultura participativa y los ecosistemas digitales contemporáneos.
+
+      </p>
+
+    </div>
+
+    <div class="grid-2">
+
+      <article class="card">
+
+        <h3>Manuel Castells</h3>
+
+        <p>
+
+          Su teoría de la sociedad red permite comprender cómo las estructuras digitales transforman la comunicación, la interacción social y la producción de conocimiento.
+
+        </p>
+
+      </article>
+
+      <article class="card">
+
+        <h3>Pierre Lévy</h3>
+
+        <p>
+
+          Aporta la noción de inteligencia colectiva y cultura digital como formas colaborativas de producción, circulación y apropiación del conocimiento.
+
+        </p>
+
+      </article>
+
+      <article class="card">
+
+        <h3>Henry Jenkins</h3>
+
+        <p>
+
+          Su enfoque de cultura participativa ayuda a analizar a los estudiantes no solo como receptores, sino como usuarios activos dentro de entornos digitales.
+
+        </p>
+
+      </article>
+
+      <article class="card">
+
+        <h3>Carlos Scolari</h3>
+
+        <p>
+
+          Sus estudios sobre ecología de medios permiten observar los cambios en los sistemas comunicativos y en las prácticas mediáticas universitarias.
+
+        </p>
+
+      </article>
+
+    </div>
+
+  </div>
+
+</section>
+
+<section class="section dark-section" id="metodo">
+
+  <div class="container">
+
+    <div class="section-title">
+
+      <h2>Metodología mixta para comprender datos, percepciones y prácticas</h2>
+
+      <p>
+
+        El enfoque combina herramientas cuantitativas y cualitativas para analizar tanto patrones medibles como experiencias estudiantiles.
+
+      </p>
+
+    </div>
+
+    <div class="stat-grid">
+
+      <div class="stat">
+
+        <strong>Mixto</strong>
+
+        <p>Enfoque metodológico</p>
+
+      </div>
+
+      <div class="stat">
+
+        <strong>Likert</strong>
+
+        <p>Escalas de medición</p>
+
+      </div>
+
+      <div class="stat">
+
+        <strong>FI</strong>
+
+        <p>Facultad de Ingeniería</p>
+
+      </div>
+
+      <div class="stat">
+
+        <strong>UAGro</strong>
+
+        <p>Contexto institucional</p>
+
+      </div>
+
+    </div>
+
+    <div style="height:34px"></div>
+
+    <div class="grid-2">
+
+      <div class="card" style="background:rgba(255,255,255,0.08); border-color:rgba(255,255,255,0.12);">
+
+        <h3>Técnicas cuantitativas</h3>
+
+        <p>
+
+          Encuestas a estudiantes, escalas tipo Likert y medición de percepción institucional, participación digital y apropiación tecnológica.
+
+        </p>
+
+      </div>
+
+      <div class="card" style="background:rgba(255,255,255,0.08); border-color:rgba(255,255,255,0.12);">
+
+        <h3>Técnicas cualitativas</h3>
+
+        <p>
+
+          Entrevistas semiestructuradas, observación de dinámicas digitales institucionales y análisis de canales comunicacionales.
+
+        </p>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+
+<section class="section">
+
+  <div class="container">
+
+    <div class="section-title">
+
+      <h2>Ruta de investigación</h2>
+
+      <p>
+
+        El proyecto se desarrolla mediante una secuencia ordenada que permite construir evidencia, analizar resultados y proponer mejoras.
+
+      </p>
+
+    </div>
+
+    <div class="timeline">
+
+      <div class="timeline-item">
+
+        <span>Fase 1</span>
+
+        <div>
+
+          <h3>Diagnóstico documental</h3>
+
+          <p>Revisión del estado del arte, construcción del marco teórico y delimitación conceptual.</p>
+
         </div>
-      </section>
 
-      {/* SECCIÓN 10: FAQ */}
-      <section className="section-padding bg-gray-50">
-        <div className="container">
-          <div className="text-center mb-16">
-            <h2>Preguntas Frecuentes</h2>
-          </div>
+      </div>
 
-          <div className="max-w-3xl mx-auto space-y-4">
-            {[
-              {
-                q: '¿Esta investigación es replicable en otros contextos?',
-                a: 'Sí. Aunque fue conducida en la Universidad Autónoma de Guerrero, la metodología y hallazgos son aplicables a instituciones educativas similares en México y Latinoamérica.',
-              },
-              {
-                q: '¿Cuándo estarán disponibles los datos completos?',
-                a: 'El documento completo será publicado en Q1 2025. Actualmente disponemos del resumen ejecutivo y reportes temáticos.',
-              },
-              {
-                q: '¿Cómo puedo implementar estas recomendaciones?',
-                a: 'Ofrecemos diagnósticos institucionales y servicios de implementación. Contacta para más información sobre opciones personalizadas.',
-              },
-              {
-                q: '¿Puedo acceder a los datos brutos?',
-                a: 'Los datos están disponibles bajo solicitud formal a través de nuestro formulario de contacto, sujeto a acuerdos de confidencialidad.',
-              },
-            ].map((faq, index) => (
-              <details
-                key={index}
-                className="group p-6 bg-white border border-gray-200 rounded-lg hover:border-purple-600 transition-colors cursor-pointer"
-              >
-                <summary className="font-semibold text-gray-900 flex items-center justify-between">
-                  {faq.q}
-                  <span className="ml-4 text-gray-500 group-open:text-purple-600">▼</span>
-                </summary>
-                <p className="mt-4 text-gray-600">{faq.a}</p>
-              </details>
-            ))}
-          </div>
+      <div class="timeline-item">
+
+        <span>Fase 2</span>
+
+        <div>
+
+          <h3>Diseño de instrumentos</h3>
+
+          <p>Construcción de encuesta, guía de entrevista y matriz de observación digital.</p>
+
         </div>
-      </section>
-    </>
-  )
-}
+
+      </div>
+
+      <div class="timeline-item">
+
+        <span>Fase 3</span>
+
+        <div>
+
+          <h3>Trabajo de campo</h3>
+
+          <p>Aplicación de instrumentos con estudiantes de la Facultad de Ingeniería.</p>
+
+        </div>
+
+      </div>
+
+      <div class="timeline-item">
+
+        <span>Fase 4</span>
+
+        <div>
+
+          <h3>Análisis e interpretación</h3>
+
+          <p>Relación entre estrategias institucionales, participación digital y apropiación de cultura digital.</p>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+
+<section class="section" id="participa">
+
+  <div class="container">
+
+    <div class="cta-panel">
+
+      <div>
+
+        <h2>Tu experiencia digital como estudiante importa</h2>
+
+        <p>
+
+          Si formas parte de la Facultad de Ingeniería de la UAGro, tu participación puede ayudar a mejorar la comunicación digital universitaria.
+
+        </p>
+
+      </div>
+
+      <a href="#contacto" class="btn btn-secondary">Quiero participar</a>
+
+    </div>
+
+  </div>
+
+</section>
+
+<section class="section" id="blog">
+
+  <div class="container">
+
+    <div class="section-title">
+
+      <h2>Recursos y reflexiones</h2>
+
+      <p>
+
+        Contenidos breves para comprender la cultura digital, la comunicación institucional y la transformación educativa en universidades públicas.
+
+      </p>
+
+    </div>
+
+    <div class="grid-3">
+
+      <article class="card blog-card">
+
+        <div class="blog-img" style="background-image:url('https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=900&q=80')"></div>
+
+        <div class="blog-content">
+
+          <h3>¿Qué es la cultura digital universitaria?</h3>
+
+          <p>Una mirada introductoria a las prácticas, valores y formas de participación digital en educación superior.</p>
+
+        </div>
+
+      </article>
+
+      <article class="card blog-card">
+
+        <div class="blog-img" style="background-image:url('https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&w=900&q=80')"></div>
+
+        <div class="blog-content">
+
+          <h3>Comunicación institucional y participación</h3>
+
+          <p>Cómo los mensajes, canales y estrategias digitales pueden fortalecer el vínculo universidad-estudiante.</p>
+
+        </div>
+
+      </article>
+
+      <article class="card blog-card">
+
+        <div class="blog-img" style="background-image:url('https://images.unsplash.com/photo-1553877522-43269d4ea984?auto=format&fit=crop&w=900&q=80')"></div>
+
+        <div class="blog-content">
+
+          <h3>Apropiación tecnológica</h3>
+
+          <p>La diferencia entre usar herramientas digitales y apropiarlas de manera crítica, académica y significativa.</p>
+
+        </div>
+
+      </article>
+
+    </div>
+
+  </div>
+
+</section>
+
+<section class="section">
+
+  <div class="container grid-2">
+
+    <div>
+
+      <div class="section-title">
+
+        <h2>Preguntas frecuentes</h2>
+
+        <p>
+
+          Información esencial para estudiantes, docentes o personas interesadas en la investigación.
+
+        </p>
+
+      </div>
+
+    </div>
+
+    <div>
+
+      <details>
+
+        <summary>¿Cuál es el propósito de esta investigación?</summary>
+
+        <p>Analizar cómo la comunicación digital institucional influye en la apropiación de cultura digital de estudiantes universitarios.</p>
+
+      </details>
+
+      <details>
+
+        <summary>¿Quiénes pueden participar?</summary>
+
+        <p>Estudiantes de la Facultad de Ingeniería de la Universidad Autónoma de Guerrero.</p>
+
+      </details>
+
+      <details>
+
+        <summary>¿La participación es confidencial?</summary>
+
+        <p>Sí. La información será utilizada con fines académicos y se cuidará la confidencialidad de los participantes.</p>
+
+      </details>
+
+      <details>
+
+        <summary>¿Qué beneficios tiene participar?</summary>
+
+        <p>Contribuir a generar conocimiento útil para mejorar la comunicación digital, la participación estudiantil y los procesos educativos digitales.</p>
+
+      </details>
+
+    </div>
+
+  </div>
+
+</section>
+
+<section class="section" id="contacto">
+
+  <div class="container grid-2">
+
+    <div>
+
+      <div class="section-title">
+
+        <h2>Contacto</h2>
+
+        <p>
+
+          Para participar, solicitar información o conocer más sobre el proyecto, completa el siguiente formulario.
+
+        </p>
+
+      </div>
+
+      <p class="quote">
+
+        “La transformación digital universitaria no depende solo de la tecnología, sino de la manera en que la comunidad la comprende, la usa y la hace propia.”
+
+      </p>
+
+    </div>
+
+    <div class="card">
+
+      <form>
+
+        <label>
+
+          Nombre completo
+
+          <input type="text" name="nombre" placeholder="Escribe tu nombre" required />
+
+        </label>
+
+        <label>
+
+          Correo electrónico
+
+          <input type="email" name="email" placeholder="correo@ejemplo.com" required />
+
+        </label>
+
+        <label>
+
+          Perfil
+
+          <select name="perfil">
+
+            <option>Estudiante</option>
+
+            <option>Docente</option>
+
+            <option>Investigador/a</option>
+
+            <option>Otro</option>
+
+          </select>
+
+        </label>
+
+        <label>
+
+          Mensaje
+
+          <textarea name="mensaje" placeholder="Escribe tu mensaje"></textarea>
+
+        </label>
+
+        <button class="btn btn-primary" type="submit">Enviar mensaje</button>
+
+      </form>
+
+    </div>
+
+  </div>
+
+</section>
+
+</main>
+
+<footer>
+
+  <div class="container footer-grid">
+
+    <div>
+
+      <strong>Cultura Digital UAGro</strong>
+
+      <p>Investigación doctoral sobre comunicación digital institucional y apropiación tecnológica.</p>
+
+    </div>
+
+    <div>
+
+      <p>Facultad de Ingeniería · Universidad Autónoma de Guerrero</p>
+
+      <p>Innovación · Cultura digital · Comunicación institucional</p>
+
+    </div>
+
+  </div>
+
+</footer>
+
+</body>
+
+</html
